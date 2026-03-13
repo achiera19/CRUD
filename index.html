@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="CRUD.css">
+</head>
+<body>
+<div class="container"> 
+    <h2>Input Data Siswa</h2>
+
+    
+    <input type="text" id="nama" placeholder="Masukan Nama"> <br><br>
+     <input type="text" id="rombel" placeholder="Masukan Rombel"><br><br>
+      <input type="number" id="nilai" placeholder="Masukan nilai"><br><br>
+      <button onclick="tambahData()">Tambah</button>
+      
+      <h2 id="daftar">Daftar Siswa</h2>
+
+      <script>
+        let dataSiswa = [];
+
+        function tambahData(){
+            let Nama = document.getElementById("nama").value;
+            let Rombel = document.getElementById("rombel").value;
+            let Nilai = parseFloat(document.getElementById("nilai").value);
+
+            let Status ;
+            if(Nilai >= 75){
+                Status = "Lulus";
+            }else{
+                Status = "Tidak lulus"
+            }
+            let Grade ;
+            if(Nilai >= 90){
+                Grade = "A";
+            }else if(Nilai >= 80){
+                Grade = "B";
+            }else if(Nilai >= 70){
+                Grade = "C";
+            }else if(Nilai >= 60){
+                Grade = "D";
+            }else{
+                Grade = "E";
+            }
+            dataSiswa.push({Nama, Rombel, Nilai, Status, Grade});
+            tampilkanData();
+
+            document.getElementById("nama").value = "";
+            document.getElementById("rombel").value = "";
+            document.getElementById("nilai").value = "";
+        }
+
+        function tampilkanData(){
+            let daftar = document.getElementById("daftar");
+            daftar.innerHTML = "<h2>Daftar Siswa</h2>";
+
+            for(let i = 0; i < dataSiswa.length; i++){
+                let siswa = dataSiswa[i];
+                daftar.innerHTML +=
+                   `<p>Nama: ${siswa.Nama} <br> 
+                    Rombel: ${siswa.Rombel} <br> 
+                    Nilai: ${siswa.Nilai} <br>
+                    Status: ${siswa.Status} <br> 
+                    Grade: ${siswa.Grade}<br> 
+                     
+                     <button onclick="editData(${i})">Edit</button>
+                      <button onclick="hapusData(${i})">Hapus</button>
+
+                     </p>`
+            }
+        }
+        function editData(i){
+            let siswa = dataSiswa[i];
+
+            document.getElementById("nama").value = siswa.Nama;
+            document.getElementById("rombel").value = siswa.Rombel;
+            document.getElementById("nilai").value = siswa.Nilai;
+
+            dataSiswa.splice(i, 1);
+            tampilkanData();
+        }
+
+        function hapusData(i){
+            dataSiswa.splice(i, 1);
+            tampilkanData()
+            
+        }
+      </script>
+      </div>
+
+</body>
+</html>
